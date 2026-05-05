@@ -46,6 +46,24 @@ public class PlayerController : MonoBehaviour
     public int jumpCount = 2;
     private int jumpCounter = 0;
 
+    // 🔥 MELEE DASH
+    public InputActionReference meleeAction;
+    public float meleeDashSpeed = 200f;
+    public float meleeDashDuration = 0.25f;
+
+    private float meleeDashCounter;
+    private Vector3 meleeDashDirection;
+    public float dashSharpness = 6f;
+
+    //public float meleeCooldown = 0.8f;
+    //private float meleeCooldownTimer;
+
+    // Ninja star throw
+    public InputActionReference secondaryShootAction;
+
+    // Sword slash
+    public InputActionReference swordSlashAction;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -55,17 +73,43 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (isDead == true)
-        {
-            return;
-        }
-
-        if (Time.timeScale == 0f)
+        if (isDead == true || Time.timeScale == 0f)
         {
             return;
         }
 
         float yStore = currentMovement.y;
+
+        //if (meleeCooldownTimer > 0f)
+        //{
+        //    meleeCooldownTimer -= Time.deltaTime;
+        //}
+
+        // 🔥 DASH OVERRIDES EVERYTHING
+        if (meleeDashCounter > 0)
+        {
+            meleeDashCounter -= Time.deltaTime;
+
+            float progress = 1f - (meleeDashCounter / meleeDashDuration);
+
+            // Exponential falloff (feels punchy)
+            float speed = meleeDashSpeed * Mathf.Exp(-dashSharpness * progress);
+
+            currentMovement = meleeDashDirection * speed;
+
+            // Preserve vertical movement (important!)
+            currentMovement.y = yStore + (Physics.gravity.y * Time.deltaTime * gravityModifier);
+
+            // 🔥 Strong FOV punch
+            theCam.fieldOfView = Mathf.Lerp(
+                theCam.fieldOfView,
+                camZoomOut + 10f, // extra dramatic zoom
+                camZoomSpeed * 2f * Time.deltaTime
+            );
+
+            charCon.Move(currentMovement * Time.deltaTime);
+            return; // 🚫 skip normal movement during dash
+        }
 
         Vector2 moveInput = moveAction.action.ReadValue<Vector2>();
 
@@ -165,6 +209,45 @@ public class PlayerController : MonoBehaviour
         if (prevWeapon.action.WasPressedThisFrame())
         {
             weaponCon.PreviousWeapon();
+        }
+
+        // handle melee attack
+        if (meleeAction.action.IsPressed())
+        {
+            //meleeCooldownTimer = meleeCooldown;
+            // Dash forward based on camera direction (feels best)
+            meleeDashDirection = theCam.transform.forward;
+            meleeDashDirection.y = 0f; // keep movement flat
+
+            weaponCon.MeleeAttack();
+        }
+
+        // 🔥 MELEE TRIGGER
+        if (meleeAction.action.WasPressedThisFrame())
+        {
+            //meleeCooldownTimer = meleeCooldown;
+            meleeDashCounter = meleeDashDuration;
+
+            meleeDashDirection = theCam.transform.forward;
+            meleeDashDirection.y = 0f;
+            meleeDashDirection.Normalize();
+
+            weaponCon.MeleeAttack();
+            AudioManager.instance.PlaySFX(1);
+        }
+
+        // handle secondary shoot (ninja star throw)
+        if (secondaryShootAction.action.WasPressedThisFrame())
+        {
+            Debug.Log("Secondary shoot triggered!");
+             weaponCon.SecondaryShoot();
+        }
+
+        // handle sword slash
+        if (swordSlashAction.action.WasPressedThisFrame() && !meleeAction.action.WasPressedThisFrame() && !meleeAction.action.IsPressed())
+        {
+            Debug.Log("Sword slash triggered!");
+            weaponCon.SwordSlash();
         }
     }
 }

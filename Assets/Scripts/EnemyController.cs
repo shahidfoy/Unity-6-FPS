@@ -2,6 +2,13 @@ using UnityEngine;
 
 public class EnemyController : MonoBehaviour
 {
+    //public static EnemyController instance;
+
+    //private void Awake()
+    //{
+    //    instance = this;
+    //}
+
     private PlayerController player;
 
     public float moveSpeed;

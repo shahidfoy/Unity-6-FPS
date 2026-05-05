@@ -1,0 +1,28 @@
+{
+    "asset": "8a67cedd0fac1d148992f3f6b33a8698",
+    "fileName": "019df55c-33e4-715f-b58f-c090bb58c87e.jpg",
+    "prompt": "a mother spider",
+    "negativePrompt": "",
+    "model": "anime-fantasy-characters-2",
+    "modelName": "Anime Fantasy Characters 2.0",
+    "customSeed": 0,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "refinementMode": "Generation",
+    "pixelateTargetSize": 0,
+    "pixelateKeepImageSize": false,
+    "pixelatePixelBlockSize": 0,
+    "pixelatePixelGridSize": 0,
+    "pixelateMode": 0,
+    "pixelateOutlineThickness": 0,
+    "doodles": {
+        "m_Items": []
+    },
+    "upscaleFactor": 0,
+    "dimensions": {
+        "width": 2048,
+        "height": 2048
+    },
+    "spriteSheet": false,
+    "duration": 0.0
+}

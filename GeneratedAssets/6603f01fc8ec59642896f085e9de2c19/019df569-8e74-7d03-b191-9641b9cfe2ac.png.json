@@ -1,0 +1,28 @@
+{
+    "asset": "6603f01fc8ec59642896f085e9de2c19",
+    "fileName": "019df569-8e74-7d03-b191-9641b9cfe2ac.png",
+    "prompt": "Full body character, head to toe in frame, anime fox girl with silver hair, fox ears, yellow eyes, glowing orange holographic cybernetic eye over her left eye, yellow and green hooded jacket, black choker, grey crop top, camouflage tactical pants with pouches, neutral T-pose, front view, white background, high detail, cyberpunk aesthetic.",
+    "negativePrompt": "",
+    "model": "gemini-3.1-flash",
+    "modelName": "Gemini 3.1 Nano Banana 2",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "refinementMode": "Generation",
+    "pixelateTargetSize": 0,
+    "pixelateKeepImageSize": false,
+    "pixelatePixelBlockSize": 0,
+    "pixelatePixelGridSize": 0,
+    "pixelateMode": 0,
+    "pixelateOutlineThickness": 0,
+    "doodles": {
+        "m_Items": []
+    },
+    "upscaleFactor": 0,
+    "dimensions": {
+        "width": 1024,
+        "height": 1024
+    },
+    "spriteSheet": false,
+    "duration": 0.0
+}

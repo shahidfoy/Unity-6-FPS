@@ -24,19 +24,35 @@ public class EnemyProjectile : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.tag == "Player")
+        if (other.CompareTag("Player"))
         {
             Instantiate(damageEffect, transform.position, Quaternion.identity);
 
             // Debug.Log("Damaging Player for " + damageAmount);
 
             PlayerHealthController.instance.TakeDamage(damageAmount);
+
+            Destroy(gameObject);
+        }
+        else if (other.CompareTag("Enemy"))
+        {
+            Instantiate(damageEffect, transform.position, Quaternion.identity);
+
+            other.GetComponent<EnemyController>().TakeDamage(damageAmount);
+
+            Destroy(gameObject);
+        }
+        else if (other.CompareTag("Weapon"))
+        {
+            Instantiate(impactEffect, transform.position, Quaternion.identity);
         }
         else
         { 
             Instantiate(impactEffect, transform.position, Quaternion.identity);
+
+            Destroy(gameObject);
         }
 
-        Destroy(gameObject);
+        //Destroy(gameObject);
     }
 }

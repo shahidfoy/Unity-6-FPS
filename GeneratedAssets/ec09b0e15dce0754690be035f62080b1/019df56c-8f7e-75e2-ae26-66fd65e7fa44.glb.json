@@ -1,0 +1,23 @@
+{
+    "asset": "ec09b0e15dce0754690be035f62080b1",
+    "fileName": "019df56c-8f7e-75e2-ae26-66fd65e7fa44.glb",
+    "prompt": "3D character model of an anime fox girl with silver hair, fox ears, yellow and green hooded jacket, camouflage tactical pants. Full body, game-ready mesh with high quality textures. Matching the character in the reference image.",
+    "negativePrompt": "",
+    "model": "model3d-tripo-p1",
+    "modelName": "Tripo P1",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "refinementMode": "Generation",
+    "promptImageReferenceGuid": "6603f01fc8ec59642896f085e9de2c19",
+    "modelReferenceGuid": "",
+    "multiviewFrontGuid": "",
+    "multiviewBackGuid": "",
+    "multiviewLeftGuid": "",
+    "multiviewRightGuid": "",
+    "multiviewTopGuid": "",
+    "multiviewBottomGuid": "",
+    "multiviewLeftFrontGuid": "",
+    "multiviewRightFrontGuid": "",
+    "faceLimit": -1
+}

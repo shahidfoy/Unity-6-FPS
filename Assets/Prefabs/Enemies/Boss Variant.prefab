@@ -205,15 +205,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8698094699866876913, guid: cc90673a6fa48bf4e9381b8055d425ac, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.86
+      value: -7.2
       objectReference: {fileID: 0}
     - target: {fileID: 8698094699866876913, guid: cc90673a6fa48bf4e9381b8055d425ac, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -0.000000033176235
       objectReference: {fileID: 0}
     - target: {fileID: 8698094699866876913, guid: cc90673a6fa48bf4e9381b8055d425ac, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 5.5547
+      value: 63.2
       objectReference: {fileID: 0}
     - target: {fileID: 8698094699866876913, guid: cc90673a6fa48bf4e9381b8055d425ac, type: 3}
       propertyPath: m_LocalRotation.w
@@ -259,6 +259,14 @@ PrefabInstance:
       propertyPath: shootPoint
       value: 
       objectReference: {fileID: 573884172559790163}
+    - target: {fileID: 9086481992444599659, guid: cc90673a6fa48bf4e9381b8055d425ac, type: 3}
+      propertyPath: shotDamage
+      value: 10.3333
+      objectReference: {fileID: 0}
+    - target: {fileID: 9086481992444599659, guid: cc90673a6fa48bf4e9381b8055d425ac, type: 3}
+      propertyPath: splitOnDeath
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 9086481992444599659, guid: cc90673a6fa48bf4e9381b8055d425ac, type: 3}
       propertyPath: currentHealth
       value: 50

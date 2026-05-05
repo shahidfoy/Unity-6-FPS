@@ -1,4 +1,6 @@
 using UnityEngine;
+using System.Collections;
+using System;
 
 public class WeaponsController : MonoBehaviour
 {
@@ -37,6 +39,17 @@ public class WeaponsController : MonoBehaviour
 
     private int sfxIndex;
 
+    public GameObject meleeWeapon;
+    public float meleeAttackDuration = 0.5f;
+    private float meleeAttackCounter;
+
+    public NinjaStar ninjaStar;
+    public bool isSecondaryShooting = false;
+
+    public SwordSlash swordSlash;
+    public float[][] swordSlashPatterns;
+    private int swordSlashIndex = 0;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -45,6 +58,13 @@ public class WeaponsController : MonoBehaviour
         SetWeapon(currentWeapon);
 
         Reload();
+
+        swordSlashPatterns = new float[][]
+        {
+            new float[] { 0f, -10f, -45f },
+            new float[] { 0f, 10f, 45f },
+            new float[] { 0f, -8f, -80f }
+        };
     }
 
     // Update is called once per frame
@@ -58,10 +78,25 @@ public class WeaponsController : MonoBehaviour
         {
             muzzleFlare.SetActive(false);
         }
+
+        if (meleeAttackCounter > 0)
+        {
+            meleeAttackCounter -= Time.deltaTime;
+        }
+        else
+        {
+            meleeWeapon.SetActive(false);
+        }
     }
 
     public void Shoot()
     {
+        if (isSecondaryShooting)
+        {
+            return;
+        }
+
+        weapons[currentWeapon].gameObject.SetActive(true);
 
         if (currentAmmo > 0)
         {
@@ -199,5 +234,110 @@ public class WeaponsController : MonoBehaviour
         }
 
         SetWeapon(currentWeapon);
+    }
+
+    public void MeleeAttack()
+    {
+        meleeAttackCounter = meleeAttackDuration;
+
+        meleeWeapon.SetActive(true);
+    }
+
+    public void SecondaryShoot()
+    {
+        if (isSecondaryShooting)
+        {
+            return;
+        }
+        StartCoroutine(DoSecondaryShoot());
+    }
+
+    private IEnumerator DoSecondaryShoot()
+    {
+        isSecondaryShooting = true;
+
+        weapons[currentWeapon].gameObject.SetActive(false);
+
+        float spawnOffset = 0.5f;
+        float verticalOffset = -0.3f;
+
+        Vector3 spawnPos = cam.position
+            + cam.forward * spawnOffset
+            + cam.up * verticalOffset;
+
+        Quaternion rotationOffset = Quaternion.Euler(90f, 0f, 0f);
+
+        float spreadAngle = 8f;
+
+        SpawnStar(spawnPos, cam.forward, rotationOffset);
+
+        Vector3 rightDir = Quaternion.AngleAxis(spreadAngle, cam.up) * cam.forward;
+        SpawnStar(spawnPos, rightDir, rotationOffset);
+
+        Vector3 leftDir = Quaternion.AngleAxis(-spreadAngle, cam.up) * cam.forward;
+        SpawnStar(spawnPos, leftDir, rotationOffset);
+
+        AudioManager.instance.PlaySFX(2);
+
+        // optional delay so it actually feels like a "swap"
+        yield return new WaitForSeconds(0.4f);
+
+        weapons[currentWeapon].gameObject.SetActive(true);
+        isSecondaryShooting = false;
+    }
+
+    void SpawnStar(Vector3 position, Vector3 direction, Quaternion rotationOffset)
+    {
+        NinjaStar star = Instantiate(
+            ninjaStar,
+            position,
+            Quaternion.LookRotation(direction) * rotationOffset
+        );
+
+        star.SetDirection(direction);
+    }
+
+    public void SwordSlash()
+    {
+        // Debug.Log("Sword Slash!");
+        weapons[currentWeapon].gameObject.SetActive(false);
+        StartCoroutine(DoSwordSlash());
+    }
+
+    private IEnumerator DoSwordSlash()
+    {
+        
+
+        float spawnOffset = 1f;
+        float verticalOffset = -0.1f;
+
+        Vector3 spawnPos = cam.position
+            + cam.forward * spawnOffset
+            + cam.up * verticalOffset;
+
+        float[] pattern = swordSlashPatterns[swordSlashIndex];
+        Quaternion rotationOffset = Quaternion.Euler(pattern[0], pattern[1], pattern[2]);
+        SwordSlash slash = Instantiate(
+            swordSlash,
+            spawnPos,
+            Quaternion.LookRotation(cam.forward) * rotationOffset
+        );
+        // make enemy tags take damage from sword slash
+        AudioManager.instance.PlaySFX(1);
+        // optional delay between slashes
+        //StartCoroutine(DelayNextSlash(0.2f));
+
+        swordSlash.gameObject.SetActive(true);
+
+        swordSlashIndex++;
+
+        if (swordSlashIndex >= swordSlashPatterns.Length)
+        {
+            swordSlashIndex = 0;
+        }
+
+        yield return new WaitForSeconds(0.4f);
+
+        //weapons[currentWeapon].gameObject.SetActive(true);
     }
 }
