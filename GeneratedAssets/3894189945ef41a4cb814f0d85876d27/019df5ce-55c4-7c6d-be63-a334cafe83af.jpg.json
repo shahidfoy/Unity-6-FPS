@@ -1,0 +1,28 @@
+{
+    "asset": "3894189945ef41a4cb814f0d85876d27",
+    "fileName": "019df5ce-55c4-7c6d-be63-a334cafe83af.jpg",
+    "prompt": "A bright white radiant energy flash arc, explosive light burst, horizontal crescent sword slash, glowing sparks, motion blur, transparent background, highly emissive appearance",
+    "negativePrompt": "",
+    "model": "flux-2-pro",
+    "modelName": "Flux 2 (Pro)",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "refinementMode": "Generation",
+    "pixelateTargetSize": 0,
+    "pixelateKeepImageSize": false,
+    "pixelatePixelBlockSize": 0,
+    "pixelatePixelGridSize": 0,
+    "pixelateMode": 0,
+    "pixelateOutlineThickness": 0,
+    "doodles": {
+        "m_Items": []
+    },
+    "upscaleFactor": 0,
+    "dimensions": {
+        "width": 1024,
+        "height": 1024
+    },
+    "spriteSheet": false,
+    "duration": 0.0
+}

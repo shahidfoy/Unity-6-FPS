@@ -20,4 +20,9 @@ public class Weapon : MonoBehaviour
     public float damagedAmount = 15f;
 
     public int sfxIndex;
-}
+    
+    [Header("Recoil Settings")]
+    public Vector3 recoilOffset = new Vector3(0f, 0.1f, -0.2f);
+    public float recoilReturnSpeed = 10f;
+    public float recoilSnappiness = 20f;
+    }

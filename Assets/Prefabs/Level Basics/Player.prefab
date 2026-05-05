@@ -169,6 +169,7 @@ GameObject:
   - component: {fileID: 3709562004116217444}
   - component: {fileID: 8430473157853148698}
   - component: {fileID: 5569515423052632631}
+  - component: {fileID: 2924944454339338658}
   m_Layer: 0
   m_Name: Weapon Camera
   m_TagString: MainCamera
@@ -270,7 +271,7 @@ MonoBehaviour:
     m_Bits: 1
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
+  m_RenderPostProcessing: 1
   m_Antialiasing: 1
   m_AntialiasingQuality: 2
   m_StopNaN: 0
@@ -308,6 +309,18 @@ MonoBehaviour:
   m_MoveSpeed: 10
   m_MoveSpeedIncrement: 2.5
   m_Turbo: 10
+--- !u!114 &2924944454339338658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8274153502532534145}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b2b7e773058d7f45890a4dcc8debc8a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraShake
 --- !u!1 &9155953178453221392
 GameObject:
   m_ObjectHideFlags: 0
@@ -551,6 +564,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6a6b9b6ca8fc18b4b8dbf9490c5921cb, type: 3}
       insertIndex: -1
       addedObject: {fileID: 9102207838431456939}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6a6b9b6ca8fc18b4b8dbf9490c5921cb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 414544908785495790}
   m_SourcePrefab: {fileID: 100100000, guid: 6a6b9b6ca8fc18b4b8dbf9490c5921cb, type: 3}
 --- !u!4 &361343963376768476 stripped
 Transform:
@@ -585,6 +601,23 @@ MonoBehaviour:
   pickupAmount: 15
   damagedAmount: 50
   sfxIndex: 11
+  recoilOffset: {x: 0.2, y: 0.3, z: -0.2}
+  recoilReturnSpeed: 10
+  recoilSnappiness: 20
+--- !u!114 &414544908785495790
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1029090961881141094}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d46e314ecc827c4f8e08287199575a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponRecoil
+  returnSpeed: 10
+  snappiness: 20
 --- !u!1001 &1899146723536461167
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -675,6 +708,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3c88ec6b5ff14284f851db65b3055ce4, type: 3}
       insertIndex: -1
       addedObject: {fileID: 405252095252058308}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3c88ec6b5ff14284f851db65b3055ce4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3581894623152193022}
   m_SourcePrefab: {fileID: 100100000, guid: 3c88ec6b5ff14284f851db65b3055ce4, type: 3}
 --- !u!1 &1628744180634345534 stripped
 GameObject:
@@ -704,6 +740,23 @@ MonoBehaviour:
   pickupAmount: 30
   damagedAmount: 20
   sfxIndex: 10
+  recoilOffset: {x: 0, y: 0.1, z: -0.2}
+  recoilReturnSpeed: 10
+  recoilSnappiness: 20
+--- !u!114 &3581894623152193022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1628744180634345534}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d46e314ecc827c4f8e08287199575a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponRecoil
+  returnSpeed: 10
+  snappiness: 20
 --- !u!4 &2148681701042272900 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3c88ec6b5ff14284f851db65b3055ce4, type: 3}
@@ -890,6 +943,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 910c292ce2c84f242b98931b57fb38df, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6800775767158206494}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 910c292ce2c84f242b98931b57fb38df, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4660904810864633766}
   m_SourcePrefab: {fileID: 100100000, guid: 910c292ce2c84f242b98931b57fb38df, type: 3}
 --- !u!4 &3658577811226741719 stripped
 Transform:
@@ -924,6 +980,23 @@ MonoBehaviour:
   pickupAmount: 60
   damagedAmount: 15
   sfxIndex: 9
+  recoilOffset: {x: 0, y: 0.1, z: -0.2}
+  recoilReturnSpeed: 10
+  recoilSnappiness: 20
+--- !u!114 &4660904810864633766
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4147306793883373933}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d46e314ecc827c4f8e08287199575a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponRecoil
+  returnSpeed: 10
+  snappiness: 20
 --- !u!1001 &4730528986100057093
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1014,6 +1087,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0219ff186fdbd8d4b9ceb070cf6f9858, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6555410158363454037}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0219ff186fdbd8d4b9ceb070cf6f9858, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6440842507500251007}
   m_SourcePrefab: {fileID: 100100000, guid: 0219ff186fdbd8d4b9ceb070cf6f9858, type: 3}
 --- !u!4 &5056573101212673006 stripped
 Transform:
@@ -1048,6 +1124,23 @@ MonoBehaviour:
   pickupAmount: 90
   damagedAmount: 5
   sfxIndex: 12
+  recoilOffset: {x: 0, y: 0.1, z: -0.1}
+  recoilReturnSpeed: 10
+  recoilSnappiness: 20
+--- !u!114 &6440842507500251007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5577530968079858004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d46e314ecc827c4f8e08287199575a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponRecoil
+  returnSpeed: 10
+  snappiness: 20
 --- !u!1001 &4737200409526533447
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1484,7 +1577,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd32bb2da0b1791488e624b0a03a7f57, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeDamage
-  damageAmount: 30
+  damageAmount: 15
   ricochetForceMultiplier: 1.5
   damageEffect: {fileID: 5926990167414040914, guid: 2ba1f99a1605f984da5767c942a18ac4, type: 3}
 --- !u!4 &9102216532232263301 stripped

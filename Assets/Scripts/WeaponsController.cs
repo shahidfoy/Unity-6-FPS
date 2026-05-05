@@ -36,8 +36,8 @@ public class WeaponsController : MonoBehaviour
     private int currentWeapon = 0;
 
     private int previousWeapon;
-
     private int sfxIndex;
+    private WeaponRecoil currentWeaponRecoil;
 
     public GameObject meleeWeapon;
     public float meleeAttackDuration = 0.5f;
@@ -67,6 +67,8 @@ public class WeaponsController : MonoBehaviour
         };
     }
 
+    private float meleeHideTimer;
+
     // Update is called once per frame
     void Update()
     {
@@ -83,9 +85,20 @@ public class WeaponsController : MonoBehaviour
         {
             meleeAttackCounter -= Time.deltaTime;
         }
-        else
+        else if (meleeHideTimer <= 0) // Only hide if no sword slash is active either
         {
-            meleeWeapon.SetActive(false);
+            if (meleeWeapon != null) meleeWeapon.SetActive(false);
+        }
+
+        // Sword slash weapon visibility timer
+        if (meleeHideTimer > 0)
+        {
+            meleeHideTimer -= Time.deltaTime;
+            if (meleeHideTimer <= 0)
+            {
+                weapons[currentWeapon].gameObject.SetActive(true);
+                if (meleeWeapon != null) meleeWeapon.SetActive(false);
+            }
         }
     }
 
@@ -125,6 +138,12 @@ public class WeaponsController : MonoBehaviour
 
             muzzleFlare.SetActive(true);
             flareCounter = flareDisplayTime;
+
+            // Trigger Recoil
+            if (currentWeaponRecoil != null)
+            {
+                currentWeaponRecoil.TriggerRecoil();
+            }
 
             shotCounter = timeBetweenShots;
 
@@ -201,6 +220,7 @@ public class WeaponsController : MonoBehaviour
         muzzleFlare = weapons[weaponToSet].muzzleFlare;
 
         sfxIndex = weapons[weaponToSet].sfxIndex;
+        currentWeaponRecoil = weapons[weaponToSet].GetComponent<WeaponRecoil>();
 
         foreach (Weapon w in weapons)
         {
@@ -299,16 +319,22 @@ public class WeaponsController : MonoBehaviour
 
     public void SwordSlash()
     {
-        // Debug.Log("Sword Slash!");
-        weapons[currentWeapon].gameObject.SetActive(false);
         StartCoroutine(DoSwordSlash());
     }
 
-    private IEnumerator DoSwordSlash()
+        private IEnumerator DoSwordSlash()
     {
+        // Hide the gun
+        GameObject currentWep = weapons[currentWeapon].gameObject;
+        currentWep.SetActive(false);
         
+        // Hide the melee weapon (Knife_1)
+        if (meleeWeapon != null) meleeWeapon.SetActive(false);
 
-        float spawnOffset = 1f;
+        // Reset/Extend hide timer
+        meleeHideTimer = 0.4f;
+
+        float spawnOffset = 1.8f; 
         float verticalOffset = -0.1f;
 
         Vector3 spawnPos = cam.position
@@ -317,27 +343,22 @@ public class WeaponsController : MonoBehaviour
 
         float[] pattern = swordSlashPatterns[swordSlashIndex];
         Quaternion rotationOffset = Quaternion.Euler(pattern[0], pattern[1], pattern[2]);
-        SwordSlash slash = Instantiate(
+        
+        SwordSlash slashInstance = Instantiate(
             swordSlash,
             spawnPos,
-            Quaternion.LookRotation(cam.forward) * rotationOffset
+            Quaternion.LookRotation(cam.forward) * rotationOffset,
+            cam // Parent to camera so it moves with the player
         );
-        // make enemy tags take damage from sword slash
-        AudioManager.instance.PlaySFX(1);
-        // optional delay between slashes
-        //StartCoroutine(DelayNextSlash(0.2f));
 
-        swordSlash.gameObject.SetActive(true);
+        AudioManager.instance.PlaySFX(1);
 
         swordSlashIndex++;
-
         if (swordSlashIndex >= swordSlashPatterns.Length)
         {
             swordSlashIndex = 0;
         }
 
-        yield return new WaitForSeconds(0.4f);
-
-        //weapons[currentWeapon].gameObject.SetActive(true);
+        yield return null; 
     }
 }

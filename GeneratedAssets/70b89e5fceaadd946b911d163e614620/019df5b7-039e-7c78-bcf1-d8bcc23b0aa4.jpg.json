@@ -1,0 +1,28 @@
+{
+    "asset": "70b89e5fceaadd946b911d163e614620",
+    "fileName": "019df5b7-039e-7c78-bcf1-d8bcc23b0aa4.jpg",
+    "prompt": "A stylized sword slash arc, white glowing energy, motion blur trail, crescent shape, transparent background, clean edges, fantasy game VFX style",
+    "negativePrompt": "",
+    "model": "flux-2-pro",
+    "modelName": "Flux 2 (Pro)",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "refinementMode": "Generation",
+    "pixelateTargetSize": 0,
+    "pixelateKeepImageSize": false,
+    "pixelatePixelBlockSize": 0,
+    "pixelatePixelGridSize": 0,
+    "pixelateMode": 0,
+    "pixelateOutlineThickness": 0,
+    "doodles": {
+        "m_Items": []
+    },
+    "upscaleFactor": 0,
+    "dimensions": {
+        "width": 1024,
+        "height": 1024
+    },
+    "spriteSheet": false,
+    "duration": 0.0
+}
